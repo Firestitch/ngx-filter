@@ -1,3 +1,6 @@
+// The bar's icon buttons are this size, and a chips line beside them is as tall
+$action-size: 42px;
+
 :host {
   margin-bottom: 20px;
   display: block;
@@ -42,8 +45,10 @@
     --mat-form-field-container-height: 44px;
     --mat-form-field-container-vertical-padding: 10px;
 
+    // --mat-* sizes the button from Angular Material 19 on, --mdc-* before it
     ::ng-deep .mat-mdc-icon-button {
-      --mdc-icon-button-state-layer-size: 42px !important;
+      --mat-icon-button-state-layer-size: #{$action-size} !important;
+      --mdc-icon-button-state-layer-size: #{$action-size} !important;
       padding: calc(calc(var(--mdc-icon-button-state-layer-size, 42px) - var(--mdc-icon-button-icon-size, 24px)) / 2);
     }
 
@@ -125,15 +130,28 @@
       min-width: 0;
     }
   }
+
+  // The chips line heads the bar and is as tall as the action buttons, so the chips center
+  // on the buttons and sit in the same place whether or not a status line is under them.
+  &.has-chip .filter-stack {
+    align-self: flex-start;
+
+    > .filter-chips {
+      min-height: $action-size;
+    }
+  }
 }
 
+// A button's label stays on one line: beside a long heading or subheading, the heading
+// wraps instead, since the actions never shrink below their one-line width.
 .filter-actions {
   display: flex;
-  align-items: center;   
+  align-items: center;
   flex: 1;
   justify-content: flex-end;
   gap: 5px;
   align-self: flex-start;
+  white-space: nowrap;
 
   ::ng-deep .mdc-icon-button {
     --mdc-icon-button-state-layer-size: 40px;
