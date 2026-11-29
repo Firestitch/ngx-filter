@@ -128,6 +128,12 @@ $action-size: 42px;
     .filter-stack {
       flex: 1;
       min-width: 0;
+
+      // The chips take all the bar but the buttons, so they run up to the buttons before
+      // they wrap. Growing too, the actions would split the bar in half with the chips.
+      + .filter-actions {
+        flex: none;
+      }
     }
   }
 
@@ -180,6 +186,11 @@ $action-size: 42px;
     + .subheading {
       margin: 0;
     }
+  }
+
+  // Alone, it centers on the buttons beside it as a heading would
+  > .subheading-2 {
+    margin: 0;
   }
 }
 

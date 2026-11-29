@@ -120,6 +120,13 @@
           {{ config.subheading }}
         </div>
       </div>
+    } @else if (config.subheading) {
+      <!-- A subheading alone: the page's own title names the list, so the line sits level with the buttons -->
+      <div class="heading">
+        <div class="subheading-2">
+          {{ config.subheading }}
+        </div>
+      </div>
     }
   </div>
 </ng-template>

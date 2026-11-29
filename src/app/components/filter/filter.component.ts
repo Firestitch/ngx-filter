@@ -246,7 +246,7 @@ export class FilterComponent implements OnInit, OnDestroy {
   }
 
   public get hasHeading(): boolean {
-    return !!this.headingTemplate || !!this.config.heading;
+    return !!this.headingTemplate || !!this.config.heading || !!this.config.subheading;
   }
 
   public get keywordVisible$(): Observable<boolean> {
