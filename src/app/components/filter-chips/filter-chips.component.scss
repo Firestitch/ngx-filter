@@ -4,7 +4,9 @@
   align-items: center;
   gap: 5px;
   max-width: 100%;
-  z-index: 999;
+  // No z-index: the chips are page content. Lifted, they paint over an app's
+  // nav drawer and its backdrop on a phone, where the page holds no stacking
+  // context to keep them under it.
 }
 
 // The SELECTED chip keeps the brand primary in both modes — a brand colour is
