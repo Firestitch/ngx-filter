@@ -12,6 +12,7 @@ import { MatButton } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 
+import { FsListTableComponent } from '@firestitch/list/table';
 import { FsMenuModule } from '@firestitch/menu';
 
 import { tap } from 'rxjs/operators';
@@ -37,6 +38,7 @@ import { FsFilterSavedFilterChipsComponent } from './components/saved-filter-chi
     CdkDropList,
     CdkDrag,
     CdkDragHandle,
+    FsListTableComponent,
     FsFilterSavedFilterChipsComponent,
     FsMenuModule,
   ],
