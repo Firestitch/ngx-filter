@@ -23,6 +23,12 @@ $action-size: 42px;
 .filter-container {
   width: 100%;
 
+  // A heading over the inputs sits on a line of its own, 10px above them. Beside the
+  // buttons (no inputs) it is inside the bar and shares their line, so takes none.
+  > .filter-heading-container {
+    margin-bottom: 10px;
+  }
+
   &.has-heading.has-chip:not(.has-primary-filter):not(.has-keyword) {
     .filter-chips {
       margin-top: 5px;
