@@ -53,13 +53,17 @@ export class FilterKeywordComponent implements OnInit, OnDestroy {
 
   @Input() public autofocus = false;
 
-  public searchPlaceholder = 'Search';
   public keyword = '';
 
   private _destroyRef = inject(DestroyRef);
   private _destroy$ = new Subject<void>();
   private _keywordController = inject(KeywordController);
   private _cdRef = inject(ChangeDetectorRef);
+
+  // The keyword item's own placeholder (placeholder in its config), else Search
+  public get searchPlaceholder(): string {
+    return this._keywordController.keywordItem?.placeholder || 'Search';
+  }
 
   public get keywordVisible$(): Observable<boolean> {
     return this._keywordController.keywordVisible$;
