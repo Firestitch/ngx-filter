@@ -88,6 +88,9 @@ export class FilterController implements OnDestroy {
           persistance: this._persistanceController.init(this),
           queryParams: this._queryParamController.init(this),
         })),
+        // The default yields to the address, which QueryParamController reads only once it has
+        // initialized: a saved filters load that answers at once would be decided before it
+        tap(() => this._savedFilterController.activateDefault()),
         switchMap(() => this._initItems()),        
         tap(() => this._initChanges()),
         tap(() => {

@@ -15,6 +15,7 @@ import {
 } from '../interfaces/saved-filters.interface';
 
 import type { FilterController } from './filter-controller.service';
+import { QueryParamController } from './query-param-controller.service';
 
 
 @Injectable()
@@ -26,6 +27,7 @@ export class SavedFilterController implements OnDestroy {
   private _enabled$ = new BehaviorSubject<boolean>(false);
   private _destroy$ = new Subject<void>();
   private _prompt = inject(FsPrompt);
+  private _queryParamController = inject(QueryParamController);
 
   public get singularLabel(): string {
     return this._filterController.config.savedFilters?.label?.singular || 'Saved filter';
@@ -152,6 +154,28 @@ export class SavedFilterController implements OnDestroy {
           this.initSavedFilters(savedFilters);
         }),
       );
+  }
+
+  /**
+   * Makes the list's default saved filter (IFilterSavedFiltersConfig.default), the first in the
+   * order, the active one as the filter opens. It is not applied when the address carries a
+   * value for one of the items, so a link opens with the filters it carries; nor when the host
+   * marked one `active` in `load`, or declines it in `applyDefault`.
+   */
+  public activateDefault(): void {
+    if (!this.enabled || !this.firstIsDefault) {
+      return;
+    }
+
+    // Asked before anything else, so a host can tell the view a page opens on from the next one
+    const applyDefault = this._filterController.config.savedFilters.applyDefault?.() ?? true;
+    const linked = Object.keys(this._queryParamController.params).length > 0;
+
+    if (!applyDefault || linked || this.activeFilter || !this.savedFilters.length) {
+      return;
+    }
+
+    this._activeFilter$.next(this.savedFilters[0]);
   }
 
   public create(): Observable<IFilterSavedFilter> {
