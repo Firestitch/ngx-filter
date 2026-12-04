@@ -12,6 +12,7 @@ import { MatButton } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 
+import { FsChipModule } from '@firestitch/chip';
 import { FsListTableComponent } from '@firestitch/list/table';
 import { FsMenuModule } from '@firestitch/menu';
 
@@ -38,6 +39,7 @@ import { FsFilterSavedFilterChipsComponent } from './components/saved-filter-chi
     CdkDropList,
     CdkDrag,
     CdkDragHandle,
+    FsChipModule,
     FsListTableComponent,
     FsFilterSavedFilterChipsComponent,
     FsMenuModule,
@@ -66,6 +68,11 @@ export class FsFilterSavedFilterManageComponent {
 
   public get orderable(): boolean {
     return this._savedFilterController.orderable;
+  }
+
+  /** The list applies its first saved filter when it opens, so the Default chip follows the order */
+  public get firstIsDefault(): boolean {
+    return this._savedFilterController.firstIsDefault;
   }
 
   public selectFilter(savedFilter: IFilterSavedFilter) {

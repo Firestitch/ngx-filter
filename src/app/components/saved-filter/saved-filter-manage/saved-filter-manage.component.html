@@ -21,7 +21,7 @@
       <tbody
           cdkDropList
           (cdkDropListDropped)="drop($event)">
-        @for (savedFilter of savedFilters(); track savedFilter.id) {
+        @for (savedFilter of savedFilters(); track savedFilter.id; let first = $first) {
           <tr cdkDrag [cdkDragDisabled]="!orderable" cdkDragLockAxis="y" [cdkDragPreviewClass]="'saved-filter-drag-preview'">
             @if (orderable) {
               <td class="drag-col" cdkDragHandle>
@@ -29,9 +29,16 @@
               </td>
             }
             <td>
-              <a (click)="selectFilter(savedFilter)">
-                {{ savedFilter.name }}
-              </a>
+              <div class="fs-column.gap-xs.align-start">
+                <a (click)="selectFilter(savedFilter)">
+                  {{ savedFilter.name }}
+                </a>
+                @if (first && firstIsDefault) {
+                  <fs-chip size="tiny">
+                    Default
+                  </fs-chip>
+                }
+              </div>
             </td>
             <td>
               <fs-saved-filter-chips [savedFilter]="savedFilter"></fs-saved-filter-chips>

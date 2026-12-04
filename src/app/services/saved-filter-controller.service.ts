@@ -245,6 +245,11 @@ export class SavedFilterController implements OnDestroy {
     return !!this._filterController.config.savedFilters.order;
   }
 
+  /** Whether the first saved filter is the list's default (IFilterSavedFiltersConfig.default) */
+  public get firstIsDefault(): boolean {
+    return !!this._filterController.config.savedFilters.default;
+  }
+
   public order(savedFilters: IFilterSavedFilter[]): Observable<IFilterSavedFilter[]> {
     return this._filterController.config.savedFilters
       .order(savedFilters)
