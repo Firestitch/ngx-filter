@@ -139,7 +139,7 @@ export class AutocompleteChipsItem
     return {
       ...params,
       [this._queryName]: this.selected
-        .filter((item) => !!item.value)
+        .filter((item) => this._hasPickValue(item))
         .map((item) => filterToQueryParam(item.value, item.name))
         .join(','),
     };
@@ -168,7 +168,7 @@ export class AutocompleteChipsItem
 
     return {
       [this._queryName]: value
-        .filter((item) => !!item.value)
+        .filter((item) => this._hasPickValue(item))
         .map((item) => item.value)
         .join(','),
     };
@@ -283,6 +283,15 @@ export class AutocompleteChipsItem
 
   private get _queryName(): string {
     return this._exclude ? getExcludeName(this.name) : this.name;
+  }
+
+  /**
+   * Whether a pick carries a value to filter on. 0 is a value like any other: a Yes / No
+   * list's No is 0, and a test for truth dropped it from the query, so its chip showed but
+   * filtered nothing.
+   */
+  private _hasPickValue(item: IAutocompleteChipsSelection): boolean {
+    return item.value !== null && item.value !== undefined;
   }
 
   private _isExcludeValue(value: unknown): value is FilterAutocompleteChipsExcludeValue {
