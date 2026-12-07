@@ -1,5 +1,6 @@
 
 import type { FilterComponent } from '../../components/filter/filter.component';
+import { withAffixes } from '../../helpers/with-affixes';
 import {
   IFilterConfigTextItem,
 } from '../../interfaces/items/text.interface';
@@ -48,19 +49,9 @@ export class TextItem extends BaseItem<IFilterConfigTextItem> {
       return [];
     }
 
-    let value = this.value;
-
-    if(this.prefix) {
-      value = `${this.prefix.length > 1 ? `${this.prefix} ` : this.prefix}${value}`;
-    }
-
-    if(this.suffix) {
-      value = `${value}${this.suffix.length > 1 ? ` ${this.suffix}` : this.suffix}`;
-    }
-
     return [
       {
-        value,
+        value: withAffixes(this.value, this.prefix, this.suffix),
         label: this.label,
       },
     ];

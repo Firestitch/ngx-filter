@@ -7,6 +7,7 @@ export * from './chips.interface';
 export * from './date-range.interface';
 export * from './date.interface';
 export * from './keyword.interface';
+export * from './number.interface';
 export * from './range.interface';
 export * from './select.interface';
 export * from './text.interface';

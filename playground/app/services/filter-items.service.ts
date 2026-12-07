@@ -111,6 +111,18 @@ export class FilterItemsService {
     };
   }
 
+  // A number box: letters cannot be typed or pasted, and a saved or linked value that is not
+  // a number is dropped. decimals: false takes whole numbers only (an id, a count).
+  public number(opts: { name?: string; label?: string; decimals?: boolean; prefix?: string } = {}): IFilterConfigItem {
+    return {
+      name: opts.name ?? 'quantity',
+      type: ItemType.Number,
+      label: opts.label ?? 'Quantity',
+      decimals: opts.decimals,
+      prefix: opts.prefix,
+    };
+  }
+
   // -------------------------------------------------------------- select
 
   public statusSelect(opts: { primary?: boolean; multiple?: boolean } = {}): IFilterConfigItem {

@@ -11,6 +11,16 @@
           [triggerChangeOn]="triggerChangeOn">
         </filter-item-text>
       }
+      @case (itemType.Number) {
+        <filter-item-number
+          [floatLabel]="floatLabel"
+          class="interface"
+          [item]="numberItem"
+          [overlayRef]="overlayRef"
+          [autofocus]="autofocus"
+          [triggerChangeOn]="triggerChangeOn">
+        </filter-item-number>
+      }
       @case (itemType.Select) {
         <filter-item-select
           [overlayRef]="overlayRef"

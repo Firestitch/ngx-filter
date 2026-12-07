@@ -50,6 +50,8 @@ export class RangeItemsComponent {
           default: { min: 0 },
         }),
         this._filterItems.text({ label: 'Reference', prefix: '#' }),
+        this._filterItems.number({ name: 'orderId', label: 'Order ID', decimals: false }),
+        this._filterItems.number({ name: 'weight', label: 'Weight' }),
       ],
     };
   }

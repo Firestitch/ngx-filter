@@ -4,6 +4,7 @@ import { IFilterConfigItem } from '../interfaces/config.interface';
 import { IFilterConfigKeywordItem } from '../interfaces/items';
 import { IFilterConfigDateRangeItem } from '../interfaces/items/date-range.interface';
 import { IFilterConfigDateItem } from '../interfaces/items/date.interface';
+import { IFilterConfigNumberItem } from '../interfaces/items/number.interface';
 import { IFilterConfigWeekItem } from '../interfaces/items/week.interface';
 import { AutocompleteChipsItem } from '../models/items/autocomplete-chips-item';
 import { AutocompleteItem } from '../models/items/autocomplete-item';
@@ -15,6 +16,7 @@ import { DateTimeItem } from '../models/items/date-time-item';
 import { DateTimeRangeItem } from '../models/items/date-time-range-item';
 import { KeywordItem } from '../models/items/keyword-item';
 import { MonthRangeItem } from '../models/items/month-range-item';
+import { NumberItem } from '../models/items/number-item';
 import { RangeItem } from '../models/items/range-item';
 import { SelectItem } from '../models/items/select-item';
 import { TextItem } from '../models/items/text-item';
@@ -77,6 +79,10 @@ export function createFilterItem(item: IFilterConfigItem, filter: FilterComponen
     
     case ItemType.Text: {
       return TextItem.create(item, filter);
+    }
+
+    case ItemType.Number: {
+      return NumberItem.create(item as IFilterConfigNumberItem, filter);
     }
   }
 }

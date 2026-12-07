@@ -9,6 +9,7 @@ import { IFilterConfigCheckboxItem } from './items/checkbox.interface';
 import { IFilterConfigChipsItem } from './items/chips.interface';
 import { IFilterConfigDateRangeItem } from './items/date-range.interface';
 import { IFilterConfigDateItem } from './items/date.interface';
+import { IFilterConfigNumberItem } from './items/number.interface';
 import { IFilterConfigRangeItem } from './items/range.interface';
 import { IFilterConfigSelectItem } from './items/select.interface';
 import { IFilterConfigTextItem } from './items/text.interface';
@@ -60,6 +61,7 @@ export type IFilterConfigItem =
     | IFilterConfigSelectItem
     | IFilterConfigChipsItem
     | IFilterConfigTextItem
+    | IFilterConfigNumberItem
     | IFilterConfigKeywordItem
     | IFilterConfigDateItem
     | IFilterConfigAutocompleteItem

@@ -44,6 +44,7 @@ export { IFilterConfigCheckboxItem } from './app/interfaces/items/checkbox.inter
 export { IFilterConfigChipsItem } from './app/interfaces/items/chips.interface';
 export { IFilterConfigDateRangeItem, IFilterItemDateRangeDefault } from './app/interfaces/items/date-range.interface';
 export { IFilterConfigDateItem } from './app/interfaces/items/date.interface';
+export { IFilterConfigNumberItem } from './app/interfaces/items/number.interface';
 export { IFilterConfigRangeItem, IFilterItemDefaultRange } from './app/interfaces/items/range.interface';
 export { FilterValuesReturnFn, IFilterConfigSelectIsolate, IFilterConfigSelectItem, IFilterSelectValue } from './app/interfaces/items/select.interface';
 export { IFilterConfigTextItem } from './app/interfaces/items/text.interface';
@@ -74,6 +75,7 @@ export { DateRangeItem } from './app/models/items/date-range-item';
 export { DateTimeItem } from './app/models/items/date-time-item';
 export { DateTimeRangeItem } from './app/models/items/date-time-range-item';
 export { MonthRangeItem } from './app/models/items/month-range-item';
+export { NumberItem } from './app/models/items/number-item';
 export { RangeItem } from './app/models/items/range-item';
 export { SelectItem } from './app/models/items/select-item';
 export { TextItem } from './app/models/items/text-item';

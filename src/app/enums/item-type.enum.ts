@@ -1,5 +1,6 @@
 export enum ItemType {
   Text              = 'text',
+  Number            = 'number',
   Select            = 'select',
   Range             = 'range',
   Date              = 'date',
